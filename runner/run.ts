@@ -132,6 +132,13 @@ const MODEL_REGISTRY: Record<string, ModelSpec> = {
   // Measured on 0.167.0, not Sol's 0.160.0, so same-CLI claims need a control.
   "gpt-6.1-terra-high": { backend: "codex", modelArg: "gpt-6.1-terra", effort: "high" },
   "gpt-6.1-terra-max":  { backend: "codex", modelArg: "gpt-6.1-terra", effort: "max" },
+  // GPT-6.2 Sol and Astra (verified 2026-11-23 on codex 0.171.0: reasoning
+  // tokens 0/30 (Sol) and 0/15 (Astra) at low/max on one prompt; bogus-slug
+  // control rejected as "not supported"). Measured on 0.171.0.
+  "gpt-6.2-sol-high":   { backend: "codex", modelArg: "gpt-6.2-sol",   effort: "high" },
+  "gpt-6.2-sol-max":    { backend: "codex", modelArg: "gpt-6.2-sol",   effort: "max" },
+  "gpt-6.2-astra-high": { backend: "codex", modelArg: "gpt-6.2-astra", effort: "high" },
+  "gpt-6.2-astra-max":  { backend: "codex", modelArg: "gpt-6.2-astra", effort: "max" },
 };
 
 const DEFAULT_MODELS = ["sonnet", "opus", "haiku"];
