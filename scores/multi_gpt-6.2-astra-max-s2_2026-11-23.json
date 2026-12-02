@@ -1,0 +1,236 @@
+[
+  {
+    "spec": "001-event-registration-form",
+    "model": "gpt-6.2-astra-max",
+    "timestamp": "2026-11-27T19:09:27.788Z",
+    "compiles": true,
+    "weighted_score": 98,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 4,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "codex/0.171.0",
+    "eval_cli": "claude/2.1.332"
+  },
+  {
+    "spec": "002-data-dashboard",
+    "model": "gpt-6.2-astra-max",
+    "timestamp": "2026-11-28T00:11:47.832Z",
+    "compiles": true,
+    "weighted_score": 100,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 5,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "codex/0.171.0",
+    "eval_cli": "claude/2.1.332"
+  },
+  {
+    "spec": "003-quiz-builder",
+    "model": "gpt-6.2-astra-max",
+    "timestamp": "2026-11-28T05:16:27.278Z",
+    "compiles": true,
+    "weighted_score": 84,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 4,
+      "typescript_quality": 4,
+      "performance_awareness": 3,
+      "accessibility_semantics": 4
+    },
+    "error": null,
+    "impl_cli": "codex/0.171.0",
+    "eval_cli": "claude/2.1.332"
+  },
+  {
+    "spec": "004-user-profile-browser",
+    "model": "gpt-6.2-astra-max",
+    "timestamp": "2026-11-28T10:16:49.939Z",
+    "compiles": true,
+    "weighted_score": 72,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 2,
+      "component_design": 4,
+      "typescript_quality": 5,
+      "performance_awareness": 3,
+      "accessibility_semantics": 4
+    },
+    "error": null,
+    "impl_cli": "codex/0.171.0",
+    "eval_cli": "claude/2.1.332"
+  },
+  {
+    "spec": "005-system-status-dashboard",
+    "model": "gpt-6.2-astra-max",
+    "timestamp": "2026-11-28T15:20:21.816Z",
+    "compiles": true,
+    "weighted_score": 83,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 4,
+      "typescript_quality": 5,
+      "performance_awareness": 4,
+      "accessibility_semantics": 4
+    },
+    "error": null,
+    "impl_cli": "codex/0.171.0",
+    "eval_cli": "claude/2.1.332"
+  },
+  {
+    "spec": "006-notification-activity-feed",
+    "model": "gpt-6.2-astra-max",
+    "timestamp": "2026-11-29T01:46:40.413Z",
+    "compiles": true,
+    "weighted_score": 86,
+    "categories": {
+      "state_architecture": 4,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 4,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "codex/0.171.0",
+    "eval_cli": "claude/2.1.332"
+  },
+  {
+    "spec": "007-sns-feed",
+    "model": "gpt-6.2-astra-max",
+    "timestamp": "2026-11-29T06:47:56.067Z",
+    "compiles": true,
+    "weighted_score": 78,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 3,
+      "component_design": 4,
+      "typescript_quality": 5,
+      "performance_awareness": 3,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "codex/0.171.0",
+    "eval_cli": "claude/2.1.332"
+  },
+  {
+    "spec": "008-form-actions",
+    "model": "gpt-6.2-astra-max",
+    "timestamp": "2026-11-29T11:52:44.901Z",
+    "compiles": true,
+    "weighted_score": 83,
+    "categories": {
+      "state_architecture": 4,
+      "effect_hygiene": 4,
+      "component_design": 4,
+      "typescript_quality": 5,
+      "performance_awareness": 4,
+      "accessibility_semantics": 4
+    },
+    "error": null,
+    "impl_cli": "codex/0.171.0",
+    "eval_cli": "claude/2.1.332"
+  },
+  {
+    "spec": "009-reusable-components",
+    "model": "gpt-6.2-astra-max",
+    "timestamp": "2026-11-29T16:57:00.751Z",
+    "compiles": true,
+    "weighted_score": 88,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 4,
+      "component_design": 4,
+      "typescript_quality": 5,
+      "performance_awareness": 3,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "codex/0.171.0",
+    "eval_cli": "claude/2.1.332"
+  },
+  {
+    "spec": "010-tree-file-explorer",
+    "model": "gpt-6.2-astra-max",
+    "timestamp": "2026-11-29T21:58:15.459Z",
+    "compiles": true,
+    "weighted_score": 80,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 3,
+      "typescript_quality": 5,
+      "performance_awareness": 3,
+      "accessibility_semantics": 4
+    },
+    "error": null,
+    "impl_cli": "codex/0.171.0",
+    "eval_cli": "claude/2.1.332"
+  },
+  {
+    "spec": "011-tooltip-popover",
+    "model": "gpt-6.2-astra-max",
+    "timestamp": "2026-11-30T03:01:58.514Z",
+    "compiles": true,
+    "weighted_score": 90,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 4,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 4,
+      "accessibility_semantics": 4
+    },
+    "error": null,
+    "impl_cli": "codex/0.171.0",
+    "eval_cli": "claude/2.1.332"
+  },
+  {
+    "spec": "012-multi-tab-editor",
+    "model": "gpt-6.2-astra-max",
+    "timestamp": "2026-11-30T03:21:57.902Z",
+    "compiles": true,
+    "weighted_score": 100,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 5,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "codex/0.171.0",
+    "eval_cli": "claude/2.1.332"
+  },
+  {
+    "spec": "013-settings-undo-redo",
+    "model": "gpt-6.2-astra-max",
+    "timestamp": "2026-12-02T04:48:49.374Z",
+    "compiles": true,
+    "weighted_score": 86,
+    "categories": {
+      "state_architecture": 4,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 4,
+      "performance_awareness": 3,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "codex/0.171.0",
+    "eval_cli": "claude/2.1.332"
+  }
+]
