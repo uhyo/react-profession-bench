@@ -1,0 +1,236 @@
+[
+  {
+    "spec": "001-event-registration-form",
+    "model": "sonnet-5.6-max",
+    "timestamp": "2026-12-23T23:50:47.802Z",
+    "compiles": true,
+    "weighted_score": 98,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 4,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "002-data-dashboard",
+    "model": "sonnet-5.6-max",
+    "timestamp": "2026-12-24T00:06:19.280Z",
+    "compiles": true,
+    "weighted_score": 98,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 5,
+      "accessibility_semantics": 4
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "003-quiz-builder",
+    "model": "sonnet-5.6-max",
+    "timestamp": "2026-12-24T00:15:46.589Z",
+    "compiles": true,
+    "weighted_score": 91,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 4,
+      "typescript_quality": 5,
+      "performance_awareness": 5,
+      "accessibility_semantics": 4
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "004-user-profile-browser",
+    "model": "sonnet-5.6-max",
+    "timestamp": "2026-12-24T00:29:08.510Z",
+    "compiles": true,
+    "weighted_score": 100,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 5,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "005-system-status-dashboard",
+    "model": "sonnet-5.6-max",
+    "timestamp": "2026-12-24T00:41:31.721Z",
+    "compiles": true,
+    "weighted_score": 86,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 4,
+      "accessibility_semantics": 4
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "006-notification-activity-feed",
+    "model": "sonnet-5.6-max",
+    "timestamp": "2026-12-24T00:50:10.814Z",
+    "compiles": true,
+    "weighted_score": 86,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 4,
+      "typescript_quality": 5,
+      "performance_awareness": 4,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "007-sns-feed",
+    "model": "sonnet-5.6-max",
+    "timestamp": "2026-12-24T01:03:49.921Z",
+    "compiles": true,
+    "weighted_score": 90,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 3,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 5,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "008-form-actions",
+    "model": "sonnet-5.6-max",
+    "timestamp": "2026-12-24T01:22:45.469Z",
+    "compiles": false,
+    "weighted_score": 77,
+    "categories": {
+      "state_architecture": 4,
+      "effect_hygiene": 3,
+      "component_design": 5,
+      "typescript_quality": 4,
+      "performance_awareness": 4,
+      "accessibility_semantics": 4
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "009-reusable-components",
+    "model": "sonnet-5.6-max",
+    "timestamp": "2026-12-24T01:35:58.337Z",
+    "compiles": true,
+    "weighted_score": 93,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 4,
+      "typescript_quality": 5,
+      "performance_awareness": 4,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "010-tree-file-explorer",
+    "model": "sonnet-5.6-max",
+    "timestamp": "2026-12-24T01:51:38.015Z",
+    "compiles": true,
+    "weighted_score": 77,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 3,
+      "typescript_quality": 5,
+      "performance_awareness": 2,
+      "accessibility_semantics": 4
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "011-tooltip-popover",
+    "model": "sonnet-5.6-max",
+    "timestamp": "2026-12-24T01:59:48.383Z",
+    "compiles": true,
+    "weighted_score": 94,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 4,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 4,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "012-multi-tab-editor",
+    "model": "sonnet-5.6-max",
+    "timestamp": "2026-12-24T02:14:16.956Z",
+    "compiles": true,
+    "weighted_score": 100,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 5,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "013-settings-undo-redo",
+    "model": "sonnet-5.6-max",
+    "timestamp": "2026-12-24T02:29:03.424Z",
+    "compiles": true,
+    "weighted_score": 98,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 4,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  }
+]

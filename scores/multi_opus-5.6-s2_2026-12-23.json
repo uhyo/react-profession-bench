@@ -1,0 +1,236 @@
+[
+  {
+    "spec": "001-event-registration-form",
+    "model": "opus-5.6",
+    "timestamp": "2026-12-23T21:03:44.764Z",
+    "compiles": true,
+    "weighted_score": 96,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 3,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "002-data-dashboard",
+    "model": "opus-5.6",
+    "timestamp": "2026-12-23T21:11:23.210Z",
+    "compiles": true,
+    "weighted_score": 98,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 5,
+      "accessibility_semantics": 4
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "003-quiz-builder",
+    "model": "opus-5.6",
+    "timestamp": "2026-12-23T21:16:45.830Z",
+    "compiles": true,
+    "weighted_score": 91,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 4,
+      "typescript_quality": 4,
+      "performance_awareness": 4,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "004-user-profile-browser",
+    "model": "opus-5.6",
+    "timestamp": "2026-12-23T21:22:49.084Z",
+    "compiles": true,
+    "weighted_score": 100,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 5,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "005-system-status-dashboard",
+    "model": "opus-5.6",
+    "timestamp": "2026-12-23T21:28:18.616Z",
+    "compiles": true,
+    "weighted_score": 86,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 4,
+      "accessibility_semantics": 4
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "006-notification-activity-feed",
+    "model": "opus-5.6",
+    "timestamp": "2026-12-23T21:33:13.253Z",
+    "compiles": true,
+    "weighted_score": 87,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 4,
+      "accessibility_semantics": 4
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "007-sns-feed",
+    "model": "opus-5.6",
+    "timestamp": "2026-12-23T21:38:15.445Z",
+    "compiles": true,
+    "weighted_score": 90,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 3,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 5,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "008-form-actions",
+    "model": "opus-5.6",
+    "timestamp": "2026-12-23T21:45:06.306Z",
+    "compiles": false,
+    "weighted_score": 86,
+    "categories": {
+      "state_architecture": 4,
+      "effect_hygiene": 3,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 4,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "009-reusable-components",
+    "model": "opus-5.6",
+    "timestamp": "2026-12-23T21:52:31.438Z",
+    "compiles": true,
+    "weighted_score": 93,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 4,
+      "typescript_quality": 5,
+      "performance_awareness": 4,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "010-tree-file-explorer",
+    "model": "opus-5.6",
+    "timestamp": "2026-12-23T22:00:38.270Z",
+    "compiles": true,
+    "weighted_score": 80,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 3,
+      "typescript_quality": 5,
+      "performance_awareness": 3,
+      "accessibility_semantics": 4
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "011-tooltip-popover",
+    "model": "opus-5.6",
+    "timestamp": "2026-12-23T22:04:46.476Z",
+    "compiles": true,
+    "weighted_score": 90,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 3,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 4,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "012-multi-tab-editor",
+    "model": "opus-5.6",
+    "timestamp": "2026-12-23T22:12:19.098Z",
+    "compiles": true,
+    "weighted_score": 100,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 5,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  },
+  {
+    "spec": "013-settings-undo-redo",
+    "model": "opus-5.6",
+    "timestamp": "2026-12-23T22:19:28.431Z",
+    "compiles": true,
+    "weighted_score": 98,
+    "categories": {
+      "state_architecture": 5,
+      "effect_hygiene": 5,
+      "component_design": 5,
+      "typescript_quality": 5,
+      "performance_awareness": 4,
+      "accessibility_semantics": 5
+    },
+    "error": null,
+    "impl_cli": "claude/2.1.357",
+    "eval_cli": "claude/2.1.357"
+  }
+]
