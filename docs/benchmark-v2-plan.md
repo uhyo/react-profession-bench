@@ -1,7 +1,8 @@
 # Benchmark v2 Plan
 
 Status: **draft — core decisions settled 2026-07-18** (see §6); revised 2026-12-31
-for React 19.3 and the duplicate-React scaffold defect (§3.4, §3.6, §6 rows 7–10).
+for React 19.3 and the duplicate-React scaffold defect (§3.4, §3.6, §6 rows 7–10,
+all settled).
 Nothing in v1 changes.
 
 v1 is saturating: frontier models cluster at 78–87 on a scale whose practical ceiling
@@ -86,8 +87,11 @@ Replace the holistic 1–5-per-category judgment with **per-spec scored checkpoi
   disable comments or other "confessions").
 - Stub/no-op submission detection stays implicit (core checkpoints all fail → near 0,
   which the true-0 scale now actually expresses).
-- Optional later (v2.1): an automated smoke test (vite build + a few Playwright
-  assertions per spec) as a functional gate.
+- **Smoke gate (promoted from v2.1 to v2.0 on 2026-12-31, §6 row 10):** an
+  automated smoke test (vite build + a few Playwright assertions per spec) as a
+  functional gate. v1's only automated check was compilation, which is how a
+  scaffold that crashed on load went unnoticed (§3.4). The multiplier and the
+  per-spec assertions are still to be designed.
 
 ### 3.2 Evaluator fixes (the "outdated prompt" cleanup)
 
@@ -172,8 +176,8 @@ check. Retiring two specs frees the slots for three new ones.
      Expert checkpoints: interruption/cancellation on rapid updates, cleanup,
      `prefers-reduced-motion`, urgent updates left un-animated, and keeping
      transient visual state out of React state entirely. The split between the two
-     mechanisms is **proposed, not yet confirmed** (§6 row 9) — issue #1 asked for
-     `Element#animate` before `<ViewTransition>` was stable.
+     mechanisms was approved 2026-12-31 (§6 row 9); issue #1 asked for
+     `Element#animate` alone, before `<ViewTransition>` was stable.
 
 **Modern web API thread.** Beyond React APIs, v2 checkpoints deliberately reward
 reaching for the platform where it beats hand-rolled React: the new animation spec
@@ -240,8 +244,8 @@ comparability with the 24 existing reports.
 
 The audit also argued for promoting the Playwright smoke gate from v2.1 to v2.0,
 since the defect survived only because compilation was the sole automated check.
-The assertion above closes this specific hole; whether the general smoke gate
-moves up is still open (§6 row 10).
+The assertion above closes this specific hole, and the smoke gate is promoted to
+v2.0 to catch the rest of the class (§3.1, §6 row 10).
 
 ### 3.5 New reported metrics (not folded into the score)
 
@@ -278,7 +282,7 @@ would choose it. This is the problem `docs/analysis-2026-10-09.md` §6.2 raised 
   against each model's cutoff. Needs a schema addition; not yet done.
 - The v2 implementer prompt states the exact React version (v1 says only
   "React 19"). A model that is told "19.3" can read the installed package to find
-  out what that means. **Proposed, not yet confirmed** (§6 row 8).
+  out what that means. Approved 2026-12-31 (§6 row 8).
 
 ## 4. Comparability: freezing v1, bridging to v2
 
@@ -304,7 +308,8 @@ would choose it. This is the problem `docs/analysis-2026-10-09.md` §6.2 raised 
 5. **Runner work**: `--suite`, checkpoint scoring + gates, optional `--judge-k`,
    schema-enforced judge output, cost/wall-clock capture, judge re-pin (sonnet-5).
    For v2 sandboxes: filtered scaffold copy, `--frozen-lockfile` install and the
-   single-React assertion (§3.4).
+   single-React assertion (§3.4). Also the Playwright smoke gate (§3.1) and the
+   exact React version in the implementer prompt (§3.6).
 6. **Calibration**: anchor runs (§4). Acceptance criteria: best condition mean ≤ ~75;
    ≥ ~10 pts between sonnet-5 and fable-5-max; no spec where the top model averages
    ≥ 90. Iterate expert checkpoints until met. Also re-judge one anchor sample 3× to
@@ -323,6 +328,6 @@ would choose it. This is the problem `docs/analysis-2026-10-09.md` §6.2 raised 
 | 5 | Rules of React gate | × 0.6 on any judge-reported, evidence-proven rule violation (fixed class list, high-precision instructions); checkpoints must never rely on implementer "confessions" (comments/disable directives) |
 | 6 | v2 scaffold | React Compiler enabled (`scaffold-v2/`, §3.4); manual memoization becomes AP-09-by-default, perf checkpoints target concurrent APIs and structure |
 | 7 | React version (2026-12-31) | v2 targets React 19.3; `scaffold-v2/` pinned by a committed lockfile, installed with `--frozen-lockfile` (§3.4, §3.6) |
-| 8 | implementer prompt states the exact React version | **open** — proposed in §3.6 |
-| 9 | animation spec: `<ViewTransition>` for tree-change animations, `Element#animate` for the rest | **open** — proposed in §3.3; changes what issue #1 originally asked for |
-| 10 | promote the Playwright smoke gate from v2.1 to v2.0 | **open** — the duplicate-React defect itself is covered by the runner assertion in §3.4 either way |
+| 8 | implementer prompt states the exact React version | **yes** (approved 2026-12-31) — the v2 prompt says "React 19.3", not "React 19" (§3.6) |
+| 9 | animation spec: `<ViewTransition>` for tree-change animations, `Element#animate` for the rest | **yes** (approved 2026-12-31) — the spec contains both kinds; supersedes issue #1's `Element#animate`-only framing (§3.3) |
+| 10 | promote the Playwright smoke gate from v2.1 to v2.0 | **yes** (approved 2026-12-31) — in v2.0 (§3.1); multiplier and per-spec assertions still to be designed |
