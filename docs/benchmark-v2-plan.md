@@ -1,6 +1,8 @@
 # Benchmark v2 Plan
 
-Status: **draft — core decisions settled 2026-07-18** (see §6). Nothing in v1 changes.
+Status: **draft — core decisions settled 2026-07-18** (see §6); revised 2026-12-31
+for React 19.3 and the duplicate-React scaffold defect (§3.4, §3.6, §6 rows 7–10).
+Nothing in v1 changes.
 
 v1 is saturating: frontier models cluster at 78–87 on a scale whose practical ceiling
 is ~98, and Fable 5 (max) has already recorded a 100. This document diagnoses why,
@@ -109,8 +111,8 @@ the v1 baseline. v2 is the re-baseline, so they get fixed **in the v2 rubric onl
    generic category guidance; all spec-specific "what to look for" lives in that
    spec's checkpoint file.
 5. *(Verified non-issue:* the `useEffectEvent` = React 19.2 claim is correct — it
-   shipped stable in 19.2 — and the scaffold (react 19.2.4, vite 8, TS 5.9, strict) is
-   current. No changes needed there.)*
+   shipped stable in 19.2. The v1 scaffold stays on react 19.2.4; the v2 scaffold
+   moves to 19.3 — see §3.6.)*
 
 **Judge protocol changes:**
 
@@ -155,22 +157,33 @@ check. Retiring two specs frees the slots for three new ones.
      thing to real professional work.
   2. **Async actions app** — forces `useTransition`/`useActionState`/`useOptimistic`/
      `useFormStatus` interplay with failure rollback and concurrent edits.
-  3. **Imperative animation spec** (GitHub issue #1): transient animations —
-     enter/exit of list items, reorder (FLIP), attention flashes — where the expert
-     move is `Element#animate` (Web Animations API) driven from refs, *not*
-     state-toggled CSS classes with `useEffect`/`setTimeout` re-render churn. Expert
-     checkpoints: animation interruption/cancellation on rapid updates, cleanup,
-     `prefers-reduced-motion`, and keeping transient visual state out of React state
-     entirely.
+  3. **Animation spec** (GitHub issue #1): transient animations — enter/exit of
+     list items, reorder, attention flashes — where the wrong answer is unchanged:
+     state-toggled CSS classes with `useEffect`/`setTimeout` re-render churn.
+     **Revised 2026-12-31 for React 19.3** (§3.6): the right answer now depends on
+     what the animation is tied to, and the spec should contain both kinds so that
+     choosing between them is the thing measured.
+     - *Tied to a React tree change* (enter, exit, reorder, shared element): the
+       stable `<ViewTransition>`, with the update wrapped in `startTransition`.
+       Hand-rolled FLIP over refs is now the "works, but React owns this" answer.
+     - *Not tied to a tree change* (attention flash on a value update, shake on a
+       rejected action): still `Element#animate` (Web Animations API) from a ref.
+
+     Expert checkpoints: interruption/cancellation on rapid updates, cleanup,
+     `prefers-reduced-motion`, urgent updates left un-animated, and keeping
+     transient visual state out of React state entirely. The split between the two
+     mechanisms is **proposed, not yet confirmed** (§6 row 9) — issue #1 asked for
+     `Element#animate` before `<ViewTransition>` was stable.
 
 **Modern web API thread.** Beyond React APIs, v2 checkpoints deliberately reward
 reaching for the platform where it beats hand-rolled React: the new animation spec
-(WAAPI, possibly `document.startViewTransition`), plus expert-tier checkpoints in
+(WAAPI, and View Transitions through React's `<ViewTransition>` rather than a raw
+`document.startViewTransition` call), plus expert-tier checkpoints in
 kept specs where natural — e.g. `IntersectionObserver` for feed visibility in 007,
 `navigator.clipboard` / `matchMedia` where specs touch them, alongside v1's existing
 Popover API / CSS anchor positioning (011) and `<dialog>` (009) signals. Rule: the
 platform API must be the *genuinely better* choice, so the checkpoint measures
-judgment, not trivia.
+judgment, not trivia. React 19.3's Fragment refs (§3.6) fall under the same rule.
 
 - New specs get IDs **101+**; the runner gains `--suite v1|v2` so v1 stays runnable
   bit-for-bit.
@@ -196,6 +209,40 @@ bundle, with `tsc -b` clean). Rationale:
 
 The v1 `scaffold/` stays byte-identical for `--suite v1`.
 
+**Dependency pinning (added 2026-12-31).** `scaffold-v2/` had no lockfile, so its
+`^19.2.4` range had silently started resolving to React 19.3.1. It now declares
+`react`/`react-dom` `^19.3.1` and commits `pnpm-lock.yaml`; the v2 runner installs
+with `--frozen-lockfile`, so every v2 run in a series gets the same dependency
+tree. Bumping the lockfile is a re-baseline event, like changing the judge pin.
+
+**Sandbox install must yield exactly one React (added 2026-12-31).** The v1
+duplicate-React defect (`docs/audit-2026-07-26.md` §5.1) is caused by the runner,
+not by the scaffold's contents. `run.ts` copies the whole scaffold directory with
+`cpSync(..., { recursive: true })`, including the repo's untracked
+`scaffold/node_modules`. Node's `cpSync` rewrites pnpm's relative symlinks into
+absolute paths, so the copied `.pnpm/react-dom@*/node_modules/react` still points
+back into the repo, and the `pnpm install` that follows repairs only the top-level
+links. `react-dom` then loads the repo's React while the app loads the sandbox's.
+Reproduced 2026-12-31 against the current v1 scaffold.
+
+`scaffold-v2/` has no `node_modules` today, so a fresh copy installs cleanly
+(verified: one React 19.3.1). That is an accident of nobody having run
+`pnpm install` there, and the v2 runner must not depend on it:
+
+1. The sandbox copy excludes `node_modules/`, `dist/` and `*.tsbuildinfo`
+   (verified: with that filter, a copy of the v1 scaffold installs one React).
+2. After install, the runner asserts that `react` resolved from the app and
+   `react` resolved from `react-dom` are the same real path, and aborts the run
+   if not. This makes the defect impossible to reintroduce silently.
+
+v1 keeps its current copy behaviour: fixing it mid-series would break
+comparability with the 24 existing reports.
+
+The audit also argued for promoting the Playwright smoke gate from v2.1 to v2.0,
+since the defect survived only because compilation was the sole automated check.
+The assertion above closes this specific hole; whether the general smoke gate
+moves up is still open (§6 row 10).
+
 ### 3.5 New reported metrics (not folded into the score)
 
 - **Cost and wall-clock per implementation** (tokens where the backend exposes them) —
@@ -204,6 +251,34 @@ The v1 `scaffold/` stays byte-identical for `--suite v1`.
 - **Compile-on-first-try rate** and gated-vs-raw score, per condition.
 - **Modern-API adoption grep** (already done ad hoc in reports) becomes a runner
   output.
+
+### 3.6 React 19.3 baseline (added 2026-12-31)
+
+React 19.3 shipped on 2026-09-09, after this plan was drafted. v2 targets it
+(scaffold on 19.3.1, §3.4). Sources: the release post and the 19.3.0 changelog.
+
+| 19.3 change | effect on v2 |
+|---|---|
+| `<ViewTransition>` and `addTransitionType` stable (from `react`). Animates enter/exit/update/share, only for updates inside `startTransition`, a `<Suspense>` reveal or `useDeferredValue`; urgent updates do not animate. | Rewrites the animation spec's expert answer (§3.3 item 3) and AP-10's "what to do instead" (already updated in `evaluation/v2/anti-patterns.md`). |
+| Fragment refs stable: `<Fragment ref>` yields a `FragmentInstance` with `addEventListener`/`removeEventListener`, `focus`/`focusLast`/`blur`, `observeUsing`/`unobserveUsing`, `getClientRects`, `scrollIntoView`, and others. | Candidate expert checkpoints where a spec currently forces a wrapper element or ref-forwarding just to observe or focus children: `IntersectionObserver` visibility in 007 via `observeUsing`, focus management in 010/011. Only where it is genuinely the simpler design. |
+| Transitions render independently instead of being entangled into one render. | No checkpoint change. It makes "independent concurrent pending states" (e.g. 009-C06) behave better when built on `useTransition`, which is the direction v2 already rewards. |
+| DEV warning for conditional `use()`; StrictMode double-invokes effects during hydration and after Fast Refresh. | None. Consistent with the Rules of React gate. |
+| `browser()`, Trusted Types, Server Component changes. | Out of scope: the suite is client-only Vite apps. |
+
+No breaking changes are listed for 19.3, and the pilot 009 checkpoint file needs no
+edits for it.
+
+**Knowledge-cutoff exposure.** The 19.3 APIs are three months old. Every condition
+benchmarked so far has a training cutoff before or close to the release, so a 19.3
+checkpoint partly measures whether the model knows the API exists, not whether it
+would choose it. This is the problem `docs/analysis-2026-10-09.md` §6.2 raised for
+`useEffectEvent`, in a sharper form. Two measures:
+
+- Checkpoints carry an `introduced_in` field (e.g. `"19.3"`), so scores can be read
+  against each model's cutoff. Needs a schema addition; not yet done.
+- The v2 implementer prompt states the exact React version (v1 says only
+  "React 19"). A model that is told "19.3" can read the installed package to find
+  out what that means. **Proposed, not yet confirmed** (§6 row 8).
 
 ## 4. Comparability: freezing v1, bridging to v2
 
@@ -228,6 +303,8 @@ The v1 `scaffold/` stays byte-identical for `--suite v1`.
    fixture: the deliberately awful-but-working starting implementation.
 5. **Runner work**: `--suite`, checkpoint scoring + gates, optional `--judge-k`,
    schema-enforced judge output, cost/wall-clock capture, judge re-pin (sonnet-5).
+   For v2 sandboxes: filtered scaffold copy, `--frozen-lockfile` install and the
+   single-React assertion (§3.4).
 6. **Calibration**: anchor runs (§4). Acceptance criteria: best condition mean ≤ ~75;
    ≥ ~10 pts between sonnet-5 and fable-5-max; no spec where the top model averages
    ≥ 90. Iterate expert checkpoints until met. Also re-judge one anchor sample 3× to
@@ -245,3 +322,7 @@ The v1 `scaffold/` stays byte-identical for `--suite v1`.
 | 4 | suite size | **14 specs** (net +1 vs v1): 9 kept + 2 redesigned + 3 new (refactoring, async actions, imperative animation per issue #1) |
 | 5 | Rules of React gate | × 0.6 on any judge-reported, evidence-proven rule violation (fixed class list, high-precision instructions); checkpoints must never rely on implementer "confessions" (comments/disable directives) |
 | 6 | v2 scaffold | React Compiler enabled (`scaffold-v2/`, §3.4); manual memoization becomes AP-09-by-default, perf checkpoints target concurrent APIs and structure |
+| 7 | React version (2026-12-31) | v2 targets React 19.3; `scaffold-v2/` pinned by a committed lockfile, installed with `--frozen-lockfile` (§3.4, §3.6) |
+| 8 | implementer prompt states the exact React version | **open** — proposed in §3.6 |
+| 9 | animation spec: `<ViewTransition>` for tree-change animations, `Element#animate` for the rest | **open** — proposed in §3.3; changes what issue #1 originally asked for |
+| 10 | promote the Playwright smoke gate from v2.1 to v2.0 | **open** — the duplicate-React defect itself is covered by the runner assertion in §3.4 either way |

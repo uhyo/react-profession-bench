@@ -215,7 +215,10 @@ transitions, FLIP reorders) do not belong in React state: every animation frame 
 phase change becomes a render, timers must be managed by hand, and rapid updates
 race the timeouts. The platform already owns this: `element.animate(...)` (Web
 Animations API) driven from a ref runs off the render path, is interruptible/
-cancelable, and needs no state at all.
+cancelable, and needs no state at all. For animations tied to a React tree change
+(enter, exit, reorder, shared element), React 19.3's `<ViewTransition>` owns it
+instead: wrap the element and make the update a Transition. Either one replaces
+the state-driven version; neither is this anti-pattern.
 
 **What to do instead:**
 ```tsx
